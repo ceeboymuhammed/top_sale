@@ -4,124 +4,124 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4 lg:col-span-2">
-            <h2 className="text-xl font-bold text-white">{SITE_CONFIG.name}</h2>
-            <p className="text-base font-medium text-emerald-400">
-              {SITE_CONFIG.tagline}
+    <footer className="border-t border-white/15 bg-[#04110D]/90 text-emerald-100/80 backdrop-blur-xl">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 font-display text-lg font-bold text-white">
+                TS
+              </span>
+              <span className="text-lg font-semibold text-white">
+                {SITE_CONFIG.name}
+              </span>
+            </Link>
+
+            <p className="text-sm leading-relaxed text-emerald-50/85">
+              {SITE_CONFIG.tagline} {SITE_CONFIG.supportingMessage}
             </p>
-            <p className="max-w-xl text-base leading-relaxed text-slate-300">
-              Operating since {SITE_CONFIG.sinceYear} in Nigeria (previously{" "}
-              {SITE_CONFIG.previousLocations.join(" and ")}), now delivering
-              practical training remotely with expert trainers across multiple
-              Nigerian states.
+
+            <p className="text-xs leading-relaxed text-emerald-100/65">
+              Operating since {SITE_CONFIG.sinceYear} (formerly{" "}
+              {SITE_CONFIG.previousLocations.join(" and ")}).{" "}
+              {SITE_CONFIG.operatingModel}
             </p>
-            <p className="text-sm font-medium text-slate-300">
-              {SITE_CONFIG.cohortStatus}
-            </p>
+
             <div className="pt-2">
-              <WhatsAppButton variant="inline" />
+              <WhatsAppButton variant="outline" label="Chat on WhatsApp" />
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
-              Programmes & Platform
+          <div className="space-y-3 lg:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E6C68B]">
+              Programmes &amp; Links
             </h3>
-            <ul className="space-y-2.5 text-base">
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
                   href="/programmes/sales-marketing-revenue-sprint"
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="transition hover:text-white"
                 >
-                  Sales & Marketing Revenue Sprint
+                  Sales &amp; Marketing Revenue Sprint
                 </Link>
               </li>
               <li>
                 <Link
                   href="/ai-productivity"
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="transition hover:text-white"
                 >
-                  AI & Digital Productivity
+                  AI &amp; Digital Productivity
                 </Link>
               </li>
               <li>
                 <Link
                   href="/corporate-training"
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="transition hover:text-white"
                 >
-                  Corporate Training
+                  Corporate &amp; Institutional Training
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/register"
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
-                  Register & Checkout
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400">
-              Company & Support
-            </h3>
-            <ul className="space-y-2.5 text-base">
-              <li>
-                <Link
-                  href="/about"
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
+                <Link href="/about" className="transition hover:text-white">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
+                <Link href="/register" className="transition hover:text-white">
+                  Register for Cohort
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="transition hover:text-white">
                   Contact Us
-                </Link>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
-                  {SITE_CONFIG.contact.email}
-                </a>
-              </li>
-              <li>
-                <span>WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}</span>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="hover:text-white underline-offset-4 hover:underline"
-                >
-                  Terms & Conditions
                 </Link>
               </li>
             </ul>
           </div>
+
+          <div className="space-y-3 lg:col-span-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E6C68B]">
+              Direct Contact &amp; Legal
+            </h3>
+            <div className="space-y-2 text-sm text-emerald-50/85">
+              <p>
+                <strong className="text-white">WhatsApp:</strong>{" "}
+                {SITE_CONFIG.contact.whatsappDisplay}
+              </p>
+              <p>
+                <strong className="text-white">Email:</strong>{" "}
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="underline decoration-[#E6C68B]/60 underline-offset-4 hover:text-white"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </p>
+              <p>
+                <strong className="text-white">Bank:</strong>{" "}
+                {SITE_CONFIG.bankDetails.bankName} —{" "}
+                {SITE_CONFIG.bankDetails.accountNumber} (
+                {SITE_CONFIG.bankDetails.accountName})
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-4 pt-2 text-xs text-emerald-100/70">
+              <Link href="/privacy" className="hover:text-white">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="hover:text-white">
+                Terms &amp; Conditions
+              </Link>
+              <Link href="/admin" className="hover:text-white">
+                Admin
+              </Link>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-sm text-slate-400 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-emerald-100/65 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights
-            reserved.
+            &copy; {SITE_CONFIG.sinceYear}–Present {SITE_CONFIG.name}. All
+            rights reserved.
           </p>
           <p>{SITE_CONFIG.supportingMessage}</p>
         </div>
