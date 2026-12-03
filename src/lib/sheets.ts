@@ -1,53 +1,23 @@
 import { google } from "googleapis";
 
-export type SheetTabName =
-  | "Registrations"
-  | "Payments"
-  | "Sprint_Progress"
-  | "Corporate_Enquiries";
+function normalizePrivateKey(rawKey: string): string {
+  let key = rawKey.trim();
 
-export interface RegistrationRecord {
-  registrationId: string;
-  createdAt: string;
-  fullName: string;
-  email: string;
-  whatsapp: string;
-  stateOrCountry: string;
-  occupation: string;
-  organization: string;
-  primaryReason: string;
-  currentChallenge: string;
-  programme: string;
-  amountNgn: number;
-  paymentStatus: "Pending Payment" | "Paid & Verified" | "Failed";
-  paymentReference: string;
-}
+  // Strip surrounding single or double quotes if copied directly from .env / JSON
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1);
+  }
 
-export interface PaymentRecord {
-  paymentReference: string;
-  verifiedAt: string;
-  registrationId: string;
-  email: string;
-  amountNgn: number;
-  channel: string;
-  status: "success" | "failed";
-}
-
-export interface CorporateEnquiryRecord {
-  enquiryId: string;
-  createdAt: string;
-  organizationName: string;
-  contactPerson: string;
-  email: string;
-  phone: string;
-  focusArea: string;
-  teamSizeEstimate: string;
-  notes: string;
+  // Convert literal \n sequences and Windows CRLF into real PEM newlines
+  return key.replace(/\\n/g, "\n").replace(/\r\n/g, "\n").trim();
 }
 
 function getSheetsClient() {
-  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
-  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
+  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim();
+  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
   const rawPrivateKey = process.env.GOOGLE_PRIVATE_KEY;
 
   if (!spreadsheetId || !clientEmail || !rawPrivateKey) {
@@ -56,7 +26,7 @@ function getSheetsClient() {
     );
   }
 
-  const privateKey = rawPrivateKey.replace(/\\n/g, "\n");
+  const privateKey = normalizePrivateKey(rawPrivateKey);
 
   const auth = new google.auth.JWT({
     email: clientEmail,
@@ -64,14 +34,16 @@ function getSheetsClient() {
     scopes: ["https://www.googleapis.com/auth/spreadsheets"],
   });
 
-  const sheets = google.sheets({ version: "v4", auth });
-  return { sheets, spreadsheetId };
+  return {
+    sheets: google.sheets({ version: "v4", auth }),
+    spreadsheetId,
+  };
 }
 
 export async function appendRowToSheet(
-  tabName: SheetTabName,
+  tabName: string,
   values: (string | number)[]
-): Promise<void> {
+) {
   const { sheets, spreadsheetId } = getSheetsClient();
   await sheets.spreadsheets.values.append({
     spreadsheetId,
@@ -83,28 +55,25 @@ export async function appendRowToSheet(
   });
 }
 
-export async function getSheetRows(tabName: SheetTabName): Promise<string[][]> {
+export async function getSheetRows(tabName: string): Promise<string[][]> {
   const { sheets, spreadsheetId } = getSheetsClient();
-  const response = await sheets.spreadsheets.values.get({
+  const res = await sheets.spreadsheets.values.get({
     spreadsheetId,
     range: `${tabName}!A:Z`,
   });
-  return response.data.values || [];
+  return (res.data.values as string[][]) || [];
 }
 
 export async function updateRegistrationPaymentStatus(
   paymentReference: string,
-  newStatus: "Paid & Verified" | "Failed"
+  newStatus: string
 ): Promise<boolean> {
   const { sheets, spreadsheetId } = getSheetsClient();
   const rows = await getSheetRows("Registrations");
-  if (rows.length <= 1) return false;
 
-  // Column M (index 12) is paymentStatus; Column N (index 13) is paymentReference
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
-    const rowRef = row[13]?.trim();
-    if (rowRef === paymentReference) {
+    if (row[13]?.trim() === paymentReference) {
       const sheetRowNumber = i + 1;
       await sheets.spreadsheets.values.update({
         spreadsheetId,
@@ -117,5 +86,6 @@ export async function updateRegistrationPaymentStatus(
       return true;
     }
   }
+
   return false;
 }

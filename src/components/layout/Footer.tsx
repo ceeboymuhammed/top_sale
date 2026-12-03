@@ -97,12 +97,7 @@ export function Footer() {
                   {SITE_CONFIG.contact.email}
                 </a>
               </p>
-              <p>
-                <strong className="text-white">Bank:</strong>{" "}
-                {SITE_CONFIG.bankDetails.bankName} —{" "}
-                {SITE_CONFIG.bankDetails.accountNumber} (
-                {SITE_CONFIG.bankDetails.accountName})
-              </p>
+
             </div>
             <div className="flex flex-wrap gap-4 pt-2 text-xs text-emerald-100/70">
               <Link href="/privacy" className="hover:text-white">

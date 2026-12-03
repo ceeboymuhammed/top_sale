@@ -52,12 +52,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/dashboard"
-            className="rounded-lg border border-white/20 bg-white/[0.06] px-3.5 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/[0.12]"
-          >
-            Portal
-          </Link>
+
           <Link
             href="/register"
             className="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#071A14] transition hover:bg-emerald-50"
